@@ -24,7 +24,7 @@
             <h4>Shipment Registeration</h4>
         </div>
         <div class="card-body">
-            <form id="shipmentTypeForm" action="@{/st/save}" method="post">
+            <form id="shipmentTypeForm" th:action="@{/st/save}" method="post">
                 <div class="row">
                     <div class="col-3">
                         <label for="shipMode">Shipment mode</label>
@@ -130,7 +130,7 @@
             </form>
         </div>
         <div class="card-footer"  th:if="${Message!=null}">
-            <span class="text-success" th:text="${Message}"> shipment has created</span>
+            <span class="text-success" th:text="${Message}"> </span>
         </div>
     </div>
 </div>

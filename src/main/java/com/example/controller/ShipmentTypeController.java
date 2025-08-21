@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 @Controller
@@ -23,14 +24,14 @@ public class ShipmentTypeController {
     }
     // on click submit
     @PostMapping("/save")
-    public String saveShipmentType(@ModelAttribute ShipmentType shipmentType, Model model){
+    public String saveShipmentType(@ModelAttribute ShipmentType shipmentType, RedirectAttributes model){
         // call service
        Integer id = service.saveShipmentType(shipmentType);
        String msg= "shipment type '"+id+", is created ";
-        model.addAttribute("Message", msg);
-        return "ShipmentTypeRegister";
-    }
 
+        model.addFlashAttribute("Message", msg);
+        return "redirect:/st/ship";
+    }
 
 
 
