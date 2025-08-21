@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ship Register</title>
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+            crossorigin="anonymous"
+    />
+    <script
+            src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"
+    ></script>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="card-header text-center text-white bg-primary">
+            <h4>Shipment Registeration</h4>
+        </div>
+        <div class="card-body">
+            <form id="shipmentTypeForm" action="@{/st/save}" method="post">
+                <div class="row">
+                    <div class="col-3">
+                        <label for="shipMode">Shipment mode</label>
+                    </div>
+                    <div class="col-4">
+                        <select name="shipMode" id="shipMode" class="form-control">
+                            <option value="">--select--</option>
+                            <option value="Air">Air</option>
+                            <option value="Truck">Truck</option>
+                            <option value="Train">Train</option>
+                        </select>
+                    </div>
+                    <div class="col-5">
+                        <span id="shipmentModeError"></span>
+                    </div>
+                </div>
+                <!-- row 1 end here -->
+
+                <div class="row">
+                    <div class="col-3">
+                        <label for="shipCode">Shipment code</label>
+                    </div>
+                    <div class="col-4">
+                        <input
+                                type="text"
+                                name="shipCode"
+                                id="shipCode"
+                                class="form-control"
+                        />
+                    </div>
+                    <div class="col-5">
+                        <span id="shipmentCodeError"></span>
+                    </div>
+                </div>
+                <!-- row 2 end here -->
+
+                <div class="row">
+                    <div class="col-3">
+                        <label>Ship Enable</label>
+                    </div>
+                    <div class="col-4">
+                        <input
+                                type="radio"
+                                name="enableShip"
+                                id="enableShip1"
+                                value="Yes"
+                        />
+                        Yes
+                        <input
+                                type="radio"
+                                name="enableShip"
+                                id="enableShip2"
+                                value="No"
+                        />
+                        No
+                    </div>
+                    <div class="col-5">
+                        <span id="shipmentEnableError"></span>
+                    </div>
+                </div>
+                <!-- row 3 end here -->
+
+                <div class="row">
+                    <div class="col-3">
+                        <label>Shipment grade</label>
+                    </div>
+                    <div class="col-4">
+                        <input type="radio" name="shipGrad" id="shipGrad1" value="A" />
+                        A
+                        <input type="radio" name="shipGrad" id="shipGrad2" value="B" />
+                        B
+                        <input type="radio" name="shipGrad" id="shipGrad3" value="C" />
+                        C
+                    </div>
+                    <div class="col-5">
+                        <span id="shipmentGradeError"></span>
+                    </div>
+                </div>
+                <!-- row 4 end here -->
+
+                <div class="row">
+                    <div class="col-3">
+                        <label for="shipDesc">Shipment Description</label>
+                    </div>
+                    <div class="col-4">
+                <textarea
+                        name="shipDesc"
+                        id="shipDesc"
+                        class="form-control"
+                ></textarea>
+                    </div>
+                    <div class="col-5">
+                        <span id="shipmentDescError"></span>
+                    </div>
+                </div>
+                <!-- row 5 end here -->
+
+                <input
+                        type="submit"
+                        value="submit"
+                        class="btn btn-success"
+                />
+            </form>
+        </div>
+        <div class="card-footer"  th:if="${Message!=null}">
+            <span class="text-success" th:text="${Message}"> shipment has created</span>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+      $(document).ready(function () {
+        // hide error section
+        $("#shipmentModeError").hide();
+        $("#shipmentCodeError").hide();
+        $("#shipmentEnableError").hide();
+        $("#shipmentGradeError").hide();
+        $("#shipmentDescError").hide();
+
+        // define error variable
+        var shipmentModeError = false;
+        var shipmentCodeError = false;
+        var shipmentEnableError = false;
+        var shipmentGradeError = false;
+        var shipmentDescError = false;
+        // define validate function
+
+        function validate_shipmentMode() {
+          var val = $("#shipMode").val();
+
+          if (val == "") {
+            $("#shipmentModeError").show();
+            $("#shipmentModeError").html("select one mode");
+            $("#shipmentModeError").css("color", "red");
+            shipmentModeError = false;
+          } else {
+            $("#shipmentModeError").hide();
+            shipmentModeError = true;
+          }
+
+          return shipmentModeError;
+        }
+
+        function validate_shipmentCode() {
+          var val = $("#shipCode").val();
+
+          if (val == "") {
+            $("#shipmentCodeError").show();
+            $("#shipmentCodeError").html("enter code");
+            $("#shipmentCodeError").css("color", "red");
+            shipmentCodeError = false;
+          } else {
+            $("#shipmentCodeError").hide();
+            shipmentCodeError = true;
+          }
+
+          return shipmentCodeError;
+        }
+
+        function validate_shipmentEnable() {
+          var val = $('[name="enableShip"]:checked').length;
+          if (val == "") {
+            $("#shipmentEnableError").show();
+            $("#shipmentEnableError").html("slect yes or no");
+            $("#shipmentEnableError").css("color", "red");
+            shipmentEnableError = false;
+          } else {
+            $("#shipmentEnableError").hide();
+            shipmentEnableError = true;
+          }
+
+          return shipmentEnableError;
+        }
+
+        function validate_shipmentGrade() {
+          var val = $('[name="shipGrad"]:checked').length;
+          if (val == 0) {
+            $("#shipmentGradeError").show();
+            $("#shipmentGradeError").html("slect any one");
+            $("#shipmentGradeError").css("color", "red");
+            shipmentGradeError = false;
+          } else {
+            $("#shipmentGradeError").hide();
+            shipmentGradeError = true;
+          }
+
+          return shipmentGradeError;
+        }
+
+        function validate_shipmentDesc() {
+          var val = $("#shipDesc").val();
+
+          if (val == "") {
+            $("#shipmentDescError").show();
+            $("#shipmentDescError").html("enter text here ");
+            $("#shipmentDescError").css("color", "red");
+            shipmentGradeError = false;
+          } else {
+            $("#shipmentDescError").hide();
+            shipmentDescError = true;
+          }
+
+          return shipmentDescError;
+        }
+        // link event
+
+        $("#shipMode").change(function () {
+          validate_shipmentMode();
+        });
+
+        $("#shipCode").keyup(function () {
+          validate_shipmentCode();
+        });
+
+        $('[name="enableShip"]').change(function () {
+          validate_shipmentEnable();
+        });
+
+        $('[name="shipGrad"]').change(function () {
+          validate_shipmentGrade();
+        });
+
+        $('[name="shipDesc"]').keyup(function () {
+          validate_shipmentDesc();
+        });
+        // on click form submit
+        $("#shipmentTypeForm").submit(function () {
+          validate_shipmentMode();
+          validate_shipmentCode();
+          validate_shipmentEnable();
+          validate_shipmentGrade();
+          validate_shipmentDesc();
+
+          if (
+            shipmentModeError &&
+            shipmentCodeError &&
+            shipmentEnableError &&
+            shipmentGradeError &&
+            shipmentDescError
+          ) {
+            return true;
+          } else {
+            return false;
+          }
+        });
+
+      });
+    </script>
+</body>
+</html>
